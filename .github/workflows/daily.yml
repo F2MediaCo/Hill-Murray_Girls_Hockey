@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "refresh-bot"
           git config user.email "refresh-bot@users.noreply.github.com"
-          git add site/raw
+          git add -A -- "*raw/*.json"
           git diff --cached --quiet || git commit -m "Data refresh $(TZ=America/Chicago date '+%b %-d, %Y %-I:%M %p')"
           git push
 
