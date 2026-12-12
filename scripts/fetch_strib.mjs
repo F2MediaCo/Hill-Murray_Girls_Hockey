@@ -10,7 +10,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../site/raw");
+// site files may live in site/ or at the top of the repo: use whichever raw/ folder exists
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = [path.join(REPO, "site/raw"), path.join(REPO, "raw")].find(d => fs.existsSync(path.join(d, "games.json")));
+if (!ROOT) { console.error("Can't find raw/games.json. Upload the files from the zip's site folder."); process.exit(1); }
 const BASE = "https://varsity.startribune.com";
 const TEAM = "/schools/hill-murray/girls-hockey";
 const UA = "Mozilla/5.0 (compatible; HillMurrayGirlsHockeyFanPage/1.0; +daily refresh)";
