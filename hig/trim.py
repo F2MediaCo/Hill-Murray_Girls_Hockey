@@ -1,0 +1,15 @@
+# Remove small notes: IG card note, roster photo credit, "See all on Instagram"
+import re
+P='v2.html'; s=open(P).read()
+n0=len(s)
+s=re.sub(r'\s*<p class="igf-note">[^<]*</p>','',s,count=1)
+s=s.replace(' Action photos from the 2026 Section 4 final vs Woodbury.','',1)
+s=s.replace('; action photos from the 2026 Section 4 final vs Woodbury.','.',1)
+s=re.sub(r'\s*<a class="igf-all"[^>]*>See all on Instagram ↗</a>','',s,count=1)
+print(s.count("See all on Instagram"),s.count("Each card opens the post"),s.count("vs Woodbury"))
+open(P,'w').write(s)
+# Hide "Share graphic" (kept in markup so its script still runs; removed from view)
+s=open(P).read()
+s=s.replace('<details class="nx-share">','<details class="nx-share" hidden>',1)
+s=s.replace('</style>','  details.nx-share{display:none!important}\n</style>',1)
+open(P,'w').write(s)
